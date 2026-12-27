@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "One row per order, with proper data types."
+    columns:
+      - name: order_id
+        description: "Unique ID of the order."
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "ID of the customer record for this order."
+        tests:
+          - not_null
+      - name: order_status
+        description: "Current stage of the order."
+        tests:
+          - accepted_values:
+              values: ['delivered', 'shipped', 'canceled', 'unavailable',
+                       'invoiced', 'processing', 'created', 'approved']
+
+  - name: stg_order_items
+    description: "One row per item in an order."
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: price
+        tests:
+          - not_null
+
+  - name: stg_customers
+    description: "One row per customer record on an order."
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_products
+    description: "One row per product, with English category names."
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null

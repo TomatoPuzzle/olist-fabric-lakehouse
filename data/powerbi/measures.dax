@@ -1,0 +1,17 @@
+Total Revenue =
+CALCULATE(
+    SUM(fact_sales[price]),
+    NOT fact_sales[order_status] IN {"canceled", "unavailable"}
+)
+
+Total Orders =
+CALCULATE(
+    DISTINCTCOUNT(fact_sales[order_id]),
+    NOT fact_sales[order_status] IN {"canceled", "unavailable"}
+)
+
+Average Order Value =
+DIVIDE([Total Revenue], [Total Orders])
+
+-- RLS role Sales_SP, table dim_customer
+[state_code] = "SP"
