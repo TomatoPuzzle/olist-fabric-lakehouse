@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: "One row per customer record on an order."
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+
+  - name: dim_product
+    description: "One row per product."
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+
+  - name: dim_date
+    description: "One row per calendar day."
+    columns:
+      - name: date_day
+        tests: [unique, not_null]
+
+  - name: fact_sales
+    description: "One row per item in an order."
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_id
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product')
+              field: product_id
+      - name: order_date
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_day

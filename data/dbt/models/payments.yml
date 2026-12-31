@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_order_payments
+    description: "One row per payment made on an order."
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: payment_type
+        tests:
+          - accepted_values:
+              values: ['credit_card', 'boleto', 'voucher',
+                       'debit_card', 'not_defined']
+      - name: payment_value
+        tests:
+          - not_null
+
+  - name: order_reconciliation
+    description: "One row per order: ordered value compared with paid value."
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: reconciliation_status
+        tests:
+          - accepted_values:
+              values: ['matched', 'mismatch', 'no_items', 'no_payment']

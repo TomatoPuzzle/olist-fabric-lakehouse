@@ -8,6 +8,7 @@ sources:
     tables:
       - name: bronze_orders
       - name: bronze_order_items
+      - name: bronze_order_payments
       - name: bronze_customers
       - name: bronze_products
       - name: bronze_product_category_name_translation
